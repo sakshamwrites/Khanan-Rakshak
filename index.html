@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KHANAN-RAKSHAK | Autonomous Solar Off-Grid CO Perimeter Network</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <span class="brand-dot"></span>
+        <span>KHANAN-RAKSHAK</span>
+        <span class="brand-ver">v2.1</span>
+      </a>
+      <nav class="nav-links" id="navLinks">
+        <a href="#problem">Problem</a>
+        <a href="#solution">Solution</a>
+        <a href="#architecture">Architecture</a>
+        <a href="#progress">Progress Trail</a>
+        <a href="#impact">Analytics &amp; Impact</a>
+        <a href="#team">Team</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <a href="mailto:sakshamwrite@gmail.com" class="nav-cta">Request Pilot / Demo</a>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle Menu">&#9776;</button>
+    </div>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section class="hero" id="top">
+    <div class="container">
+      <div class="telemetry-ticker" id="heroTicker">
+        <span class="live-dot"></span>
+        <span id="tickerText">LIVE CLUSTER SIM • N1: 6 ppm • N2: 7 ppm • N3: 11 ppm • N4: 5 ppm • 433 MHz RSSI: -74 dBm • SLEEP: 11.4 &mu;A</span>
+      </div>
+
+      <span class="eyebrow">RVSCET Jamshedpur (EEE) &bull; Team The Phase Shifters &bull; Tata Steel TechEx-2027</span>
+      <h1>Zero-Grid, Zero-SIM <span>Carbon Monoxide Shield</span> for Coal Belts &amp; Perimeters.</h1>
+      <p class="hero-lead">
+        KHANAN-RAKSHAK deploys solar-powered electrochemical sensor poles and Two-Node Spatial-Temporal Voting over 433 MHz LoRa—delivering 24/7 early warnings for collieries, coal stockyards, and adjacent communities at <strong>85%+ lower cost</strong> than imported detectors.
+      </p>
+      <div class="hero-actions">
+        <a href="#progress" class="btn-primary">Explore Interactive Progress Trail &rarr;</a>
+        <a href="#simulator" class="btn-secondary">Try Live 2-Node Waveform Sim</a>
+      </div>
+
+      <div class="hero-kpis">
+        <div class="hero-kpi-card">
+          <div class="hero-kpi-val" data-count="85" data-suffix="%+ Lower">85%+ Lower</div>
+          <div class="hero-kpi-lbl">Capital cost (₹28,500/cluster vs. ₹2.4–6.9 Lakh imported)</div>
+        </div>
+        <div class="hero-kpi-card">
+          <div class="hero-kpi-val" data-count="95" data-prefix=">" data-suffix="% Cut">&gt;95% Cut</div>
+          <div class="hero-kpi-lbl">False-alarm reduction via Two-Node Spatial-Temporal Voting</div>
+        </div>
+        <div class="hero-kpi-card">
+          <div class="hero-kpi-val">7+ Days</div>
+          <div class="hero-kpi-lbl">Zero-sun autonomy (&lt;15 &mu;A deep sleep) on 6 V / 3 W solar</div>
+        </div>
+        <div class="hero-kpi-card">
+          <div class="hero-kpi-val">₹0 / mo</div>
+          <div class="hero-kpi-lbl">Zero SIM cards, mobile towers, or cloud subscription fees</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 1: PROBLEM STATEMENT (WARM EDITORIAL STONE) -->
+  <section class="section section-light" id="problem">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">01 / Problem Statement &amp; Field Reality</span>
+        <h2>The Silent CO Crisis on Open-Air Colliery Perimeters</h2>
+        <p>
+          Across India’s coal belts—particularly Jharkhand’s Jharia, Raniganj, and West Bokaro—statutory detectors stay inside active underground shafts, while open-air colliery edges, coal stockyards, and neighboring leasehold settlements remain completely unmonitored.
+        </p>
+      </div>
+
+      <!-- PHOTOGRAPHIC FIELD BANNER -->
+      <div class="problem-photo-banner">
+        <div class="problem-banner-inner">
+          <span class="danger-pill">OBSERVED JHARIA SEEPAGE PEAKS: 1,500–2,000+ PPM</span>
+          <h3>Winter Night Thermal Inversions Trap Fatal Gas at Breathing Level</h3>
+          <p>
+            Sub-surface coal seam fires emit invisible, odorless Carbon Monoxide (CO) through ground subsidence cracks. On cold nights, temperature inversions pin dense surface air near the ground—causing lethal buildup while families sleep indoors.
+          </p>
+        </div>
+      </div>
+
+      <!-- ANIMATED CO LETHALITY THRESHOLD CHART -->
+      <div class="chart-card">
+        <div class="chart-header">
+          <h3>CO Concentration Danger Curve &amp; KHANAN-RAKSHAK Trigger Points</h3>
+          <span class="chart-sub">NIOSH / OSHA / WHO Reference vs. Jharia Field Peaks</span>
+        </div>
+        <div class="hbar-list" id="coChart">
+          <div class="hbar-row">
+            <span class="hbar-label">WHO 8-Hr Safe Limit</span>
+            <div class="hbar-track"><div class="hbar-fill" data-width="8%" style="--w:8%;background:#10b981;"></div></div>
+            <span class="hbar-val">0–9 ppm (Sleep)</span>
+          </div>
+          <div class="hbar-row">
+            <span class="hbar-label">Stage-1 Voting Trigger</span>
+            <div class="hbar-track"><div class="hbar-fill" data-width="22%" style="--w:22%;background:#f59e0b;"></div></div>
+            <span class="hbar-val">&ge;35 ppm (2-Node)</span>
+          </div>
+          <div class="hbar-row">
+            <span class="hbar-label">OSHA 8-Hr PEL</span>
+            <div class="hbar-track"><div class="hbar-fill" data-width="30%" style="--w:30%;background:#f97316;"></div></div>
+            <span class="hbar-val">50 ppm (Siren ON)</span>
+          </div>
+          <div class="hbar-row">
+            <span class="hbar-label">Acute Override Trigger</span>
+            <div class="hbar-track"><div class="hbar-fill" data-width="45%" style="--w:45%;background:#ef4444;"></div></div>
+            <span class="hbar-val">&ge;100 ppm (Instant)</span>
+          </div>
+          <div class="hbar-row">
+            <span class="hbar-label">NIOSH IDLH (Fatal Risk)</span>
+            <div class="hbar-track"><div class="hbar-fill" data-width="76%" style="--w:76%;background:#b91c1c;"></div></div>
+            <span class="hbar-val">1,200 ppm</span>
+          </div>
+          <div class="hbar-row">
+            <span class="hbar-label">Jharia Seepage Peak</span>
+            <div class="hbar-track"><div class="hbar-fill" data-width="100%" style="--w:100%;background:linear-gradient(90deg,#dc2626,#7f1d1d);"></div></div>
+            <span class="hbar-val">1,500–2,000 ppm</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- UPLOADED FIGURE 1 -->
+      <div class="figure-card">
+        <div class="figure-img-wrap">
+          <img src="assets/diagram-unsafe-condition.jpg" alt="Present Unsafe Condition: Unmonitored CO Seepage and High-Risk Hazard" />
+        </div>
+        <p class="figure-caption">
+          <strong>Figure 1: Present Unsafe Condition</strong> — Sub-surface coal seam fire and stockyard CO seepage trapped under a night thermal inversion layer, exposing unmonitored perimeter workers and adjacent leasehold communities.
+        </p>
+      </div>
+
+      <div class="grid-3" style="margin-bottom:28px;">
+        <div class="card-light">
+          <span class="badge badge-red">No Grid / Cellular</span>
+          <h3>Remote Perimeters Lack Infrastructure</h3>
+          <p>Open-air colliery boundaries and subsidence zones lack 230 V AC mains and suffer frequent cellular dead zones and power blackouts.</p>
+        </div>
+        <div class="card-light">
+          <span class="badge badge-red">Unviable CapEx</span>
+          <h3>Imported Fixed Detectors (₹2.4–6.9L+)</h3>
+          <p>Dr&auml;ger and Honeywell fixed systems cost ₹2.4–₹6.9+ Lakh for 4 perimeter points, excluding armored trenching and control panels.</p>
+        </div>
+        <div class="card-light">
+          <span class="badge badge-red">Chronic False Alarms</span>
+          <h3>Domestic Alarms Fail Outdoors</h3>
+          <p>Wall-socket home detectors fail in monsoon rain/coal dust and trip constantly on domestic <em>chulha</em> cooking smoke and truck exhaust.</p>
+        </div>
+      </div>
+
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="thresholds">NIOSH / OSHA / WHO Threshold Table</button>
+        <button class="tab-btn" data-tab="gapanalysis">Existing Solutions Gap Matrix</button>
+      </div>
+
+      <div class="tab-panel active" id="tab-thresholds">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>CO Level (ppm)</th>
+                <th>Standard / Benchmark</th>
+                <th>Physiological Impact &amp; KHANAN-RAKSHAK System Response</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>0 – 9 ppm</strong></td><td>WHO / EPA 8-Hr IAQ Limit</td><td>Safe ambient baseline. Field nodes remain in &lt;15 &mu;A deep sleep, sending periodic health heartbeats.</td></tr>
+              <tr><td><strong>25 – 35 ppm</strong></td><td>ACGIH TLV (25) / NIOSH REL TWA (35)</td><td>Mild headache/fatigue with prolonged exposure. <strong>Stage-1 Voting Threshold activates at &ge;35 ppm.</strong></td></tr>
+              <tr><td><strong>50 ppm</strong></td><td>OSHA PEL (8-Hr TWA)</td><td>Maximum occupational average. When &ge;2 adjacent nodes confirm &ge;35 ppm, the <strong>120 dB siren fires</strong>.</td></tr>
+              <tr><td><strong>100 ppm</strong></td><td>WHO 15-Min Limit / Acute Override</td><td>Headache, dizziness, nausea within 1–3 hrs. Triggers instant <strong>Single-Node Acute Override (&ge;100 ppm)</strong>.</td></tr>
+              <tr><td><strong>200 ppm</strong></td><td>NIOSH Ceiling Limit</td><td>Severe headache, confusion, impaired judgment. Immediate evacuation mandatory.</td></tr>
+              <tr><td><strong>800 – 1,200 ppm</strong></td><td>NIOSH IDLH (1,200 ppm)</td><td>Disorientation, collapse, unconsciousness; fatal within minutes if unaddressed.</td></tr>
+              <tr class="highlight-row"><td>1,500 – 2,000+ ppm</td><td>Observed Jharia Seepage Peaks</td><td>Rapid respiratory failure and fatality within minutes—proving why proactive 35–100 ppm early warning saves lives.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="tab-panel" id="tab-gapanalysis">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Evaluation Metric</th>
+                <th>Imported Fixed (Dr&auml;ger / Honeywell)</th>
+                <th>Manual Handheld Checks</th>
+                <th>Domestic Wall CO Alarms</th>
+                <th style="color:#fbbf24;">KHANAN-RAKSHAK v2 Cluster</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Capital Cost (4 Points)</strong></td><td>₹2.4 – ₹6.9+ Lakh (excl. trenching)</td><td>Low hardware; high manpower OpEx</td><td>₹4,000 – ₹10,000</td><td style="font-weight:700;color:#b45309;">₹28,500 Complete (4 Nodes + 1 Hub)</td></tr>
+              <tr><td><strong>Power Requirement</strong></td><td>230 V AC Mains + armored cable</td><td>Shift-limited battery</td><td>230 V AC socket / AA cells</td><td>6 V / 3 W Solar + 7+ Days Dark Autonomy</td></tr>
+              <tr><td><strong>Connectivity</strong></td><td>Wired RS-485 / 4–20 mA / GSM</td><td>Manual verbal/radio</td><td>Standalone buzzer</td><td>433 MHz License-Free LoRa (2–5 km, ₹0 SIM)</td></tr>
+              <tr><td><strong>False-Alarm Control</strong></td><td>Single-point electrochemical</td><td>Human judgment</td><td>Poor (trips on chulha smoke)</td><td>&gt;95% Cut via 2-Node Spatial Voting</td></tr>
+              <tr><td><strong>Durability &amp; Tamper</strong></td><td>IP65/66; wired loop check</td><td>Zero 24/7 night cover</td><td>Fails in rain/coal dust</td><td>IP65 + PTFE Vents + LOST-NODE Fault Alert</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="engineering-note">
+        <strong>Critical Engineering Scope Boundary (For Technical &amp; Mining Auditors):</strong> KHANAN-RAKSHAK v2 is purpose-engineered for <strong>OPEN-AIR SURFACE PERIMETERS</strong> (colliery boundaries, coal stockyards, coke-oven edges, and leasehold settlements)—NOT underground gassy-mine faces, which legally require DGMS/CIMFR-certified Ex-ia CH<sub>4</sub> monitors wired to blasting interlocks.
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: SOLUTION & LIVE WAVEFORM SIMULATOR (DARK TELEMETRY CONSOLE) -->
+  <section class="section section-dark solution-section" id="solution">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">02 / Proposed Solution &amp; Live Telemetry Console</span>
+        <h2>5-Stage Autonomous Defense: 4 Solar Poles + 1 Central Hub</h2>
+        <p>
+          Each perimeter cluster links 4 IP65 solar field nodes over 433 MHz LoRa (2–5 km open-air reach) to 1 Central Evacuation Hub at a security post, stockyard gate, or community center.
+        </p>
+      </div>
+
+      <div class="pipeline-5">
+        <div class="pipe-step"><span class="pipe-num">STAGE 01</span><h4>CO Detection</h4><p>Zero-heater Winsen ME2-CO + 16-bit differential ADS1115 ADC reads nanoamp CO currents.</p></div>
+        <div class="pipe-step"><span class="pipe-num">STAGE 02</span><h4>Pre-TX Burst</h4><p>ESP32 wakes from &lt;15 &mu;A sleep, samples cleanly while LoRa RF is silent, buffers CRC-16.</p></div>
+        <div class="pipe-step"><span class="pipe-num">STAGE 03</span><h4>LoRa Telemetry</h4><p>SX1278 433 MHz transmits 2–5 km peer-to-peer through dust and foliage with ₹0 SIM fees.</p></div>
+        <div class="pipe-step"><span class="pipe-num">STAGE 04</span><h4>2-Node Voting</h4><p>Requires &ge;2 adjacent nodes &ge;35 ppm (chulha filter) or any node &ge;100 ppm override.</p></div>
+        <div class="pipe-step"><span class="pipe-num">STAGE 05</span><h4>Alert &amp; Fault</h4><p>Latches 120 dB industrial siren + red strobe, or triggers distinct LOST-NODE tamper fault.</p></div>
+      </div>
+
+      <!-- END-TO-END PROCESS VIDEO -->
+      <div class="video-showcase" id="processVideoCard">
+        <div class="video-head">
+          <div>
+            <span class="section-tag" style="margin-bottom:4px;">24-Second Animated Walkthrough</span>
+            <h3 style="font-family:var(--font-display);font-size:1.3rem;">End-to-End Scenery, Gas Leak, Detection &amp; Evacuation Film</h3>
+          </div>
+          <div class="video-chapters">
+            <button type="button" class="chapter-btn active" data-time="0">01 Scenery (0s)</button>
+            <button type="button" class="chapter-btn" data-time="5">02 Gas Leak (5s)</button>
+            <button type="button" class="chapter-btn" data-time="10">03 Detection &amp; Chulha (10s)</button>
+            <button type="button" class="chapter-btn" data-time="15.5">04 LoRa &amp; Voting (15.5s)</button>
+            <button type="button" class="chapter-btn" data-time="20">05 120 dB Siren (20s)</button>
+          </div>
+        </div>
+        <div class="video-frame">
+          <video id="processVideo" controls playsinline preload="metadata" poster="assets/hero-coalfield-night.jpg">
+            <source src="assets/khanan-rakshak-process.mp4" type="video/mp4" />
+            Your browser does not support HTML5 video.
+          </video>
+        </div>
+      </div>
+
+      <!-- UPLOADED FIGURE 2 -->
+      <div class="figure-card">
+        <div class="figure-img-wrap">
+          <img src="assets/diagram-proposed-solution.jpg" alt="Proposed Solution: KHANAN-RAKSHAK Off-Grid CO Perimeter Network" />
+        </div>
+        <p class="figure-caption">
+          <strong>Figure 2: Proposed Solution Network Topology</strong> — Simultaneous 2-node CO plume confirmation (Nodes 1 &amp; 2) triggers the 120 dB hub siren alongside single-node chulha smoke suppression (Node 3).
+        </p>
+      </div>
+
+      <!-- INTERACTIVE VOTING & LIVE WAVEFORM SIMULATOR -->
+      <div class="simulator-box" id="simulator">
+        <div class="sim-header">
+          <div>
+            <span class="section-tag" style="margin-bottom:4px;">Interactive Jury Telemetry Bench</span>
+            <h3 style="font-family:var(--font-display);font-size:1.35rem;">Two-Node Spatial Voting &amp; Real-Time 4-Channel CO Waveform</h3>
+          </div>
+          <div class="sim-presets">
+            <button class="preset-btn active" data-preset="normal">Normal Night</button>
+            <button class="preset-btn" data-preset="chulha">Chulha Smoke (1 Node)</button>
+            <button class="preset-btn" data-preset="seepage">Seam-Fire Seepage (2 Nodes)</button>
+            <button class="preset-btn" data-preset="spike">Critical Spike (&ge;100 ppm)</button>
+            <button class="preset-btn" data-preset="tamper">Pole Vandalism</button>
+          </div>
+        </div>
+
+        <div class="sim-grid">
+          <div class="node-controls">
+            <div class="node-panel">
+              <div class="node-top"><span style="color:#38bdf8;">Node 1 (East Crack)</span><span class="ppm-readout" id="val1">8 ppm</span></div>
+              <input type="range" min="0" max="150" value="8" id="node1" />
+              <div class="toggle-row"><span>Heartbeat</span><label><input type="checkbox" id="link1" checked /> Online</label></div>
+            </div>
+            <div class="node-panel">
+              <div class="node-top"><span style="color:#f59e0b;">Node 2 (South Crack)</span><span class="ppm-readout" id="val2">6 ppm</span></div>
+              <input type="range" min="0" max="150" value="6" id="node2" />
+              <div class="toggle-row"><span>Heartbeat</span><label><input type="checkbox" id="link2" checked /> Online</label></div>
+            </div>
+            <div class="node-panel">
+              <div class="node-top"><span style="color:#a855f7;">Node 3 (Near Chulha)</span><span class="ppm-readout" id="val3">10 ppm</span></div>
+              <input type="range" min="0" max="150" value="10" id="node3" />
+              <div class="toggle-row"><span>Heartbeat</span><label><input type="checkbox" id="link3" checked /> Online</label></div>
+            </div>
+            <div class="node-panel">
+              <div class="node-top"><span style="color:#10b981;">Node 4 (School Road)</span><span class="ppm-readout" id="val4">5 ppm</span></div>
+              <input type="range" min="0" max="150" value="5" id="node4" />
+              <div class="toggle-row"><span>Heartbeat</span><label><input type="checkbox" id="link4" checked /> Online</label></div>
+            </div>
+          </div>
+
+          <div class="hub-screen">
+            <div class="lcd-panel" id="lcdPanel">
+              <div id="lcdLine1">STATUS: ALL CLEAR (4/4 OK)</div>
+              <div id="lcdLine2">MAX CO: 10 ppm | VOTES: 0/4</div>
+            </div>
+            <div class="waveform-wrap">
+              <canvas id="coWaveform" width="460" height="92"></canvas>
+            </div>
+            <p id="simExplain" style="font-size:0.84rem;color:#cbd5e1;margin:0;"></p>
+            <div class="siren-pill" id="sirenPill">
+              <span>120 dB EVACUATION SIREN</span>
+              <div style="display:flex;align-items:center;gap:10px;">
+                <span id="sirenState">STANDBY</span>
+                <button type="button" id="audioToggleBtn" class="audio-btn" title="Toggle Siren Sound">&#128266; Sound ON</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: ARCHITECTURE, POWER GRAPH & BOM (CRISP WHITE ENGINEERING SHEET) -->
+  <section class="section section-white" id="architecture">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">03 / Hardware Engineering &amp; Power Budget</span>
+        <h2>Why v2 Outperforms Legacy Heated Gas Sensors by 10,000&times; Standby Efficiency</h2>
+        <p>
+          Conventional MQ-series sensors continuously burn ~150 mA through an internal heating coil, draining a 2,600 mAh cell in under 17 hours. Switching to the zero-heater <strong>Winsen ME2-CO</strong> with ESP32 deep sleep (&lt;15 &mu;A) unlocks 7+ days of zero-sun autonomy.
+        </p>
+      </div>
+
+      <!-- ANIMATED POWER AUTONOMY CHART -->
+      <div class="chart-card">
+        <div class="chart-header">
+          <h3>Field Node Battery Endurance (Zero-Sun 2,600 mAh 18650 Cell)</h3>
+          <span class="chart-sub">v1 Heated Metal-Oxide (~150 mA) vs. v2 Zero-Heater Electrochemical (&lt;15 &mu;A Sleep)</span>
+        </div>
+        <div class="hbar-list">
+          <div class="hbar-row">
+            <span class="hbar-label">v1 Legacy MQ-2 / MQ-7</span>
+            <div class="hbar-track"><div class="hbar-fill" data-width="9%" style="--w:9%;background:#ef4444;"></div></div>
+            <span class="hbar-val">~16 Hours (150 mA)</span>
+          </div>
+          <div class="hbar-row">
+            <span class="hbar-label">Generic Cellular IoT</span>
+            <div class="hbar-track"><div class="hbar-fill" data-width="24%" style="--w:24%;background:#f59e0b;"></div></div>
+            <span class="hbar-val">~1.5 Days (4G Modem)</span>
+          </div>
+          <div class="hbar-row">
+            <span class="hbar-label">KHANAN-RAKSHAK v2</span>
+            <div class="hbar-track"><div class="hbar-fill" data-width="100%" style="--w:100%;background:linear-gradient(90deg,#059669,#0d9488);"></div></div>
+            <span class="hbar-val">7+ Days (&lt;15 &mu;A)</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-3" style="margin-bottom:28px;">
+        <div class="card-light">
+          <span class="badge badge-amber">Noise Isolation</span>
+          <h3>Pre-TX Differential Burst Sampling</h3>
+          <p>Captures ~70 nA/ppm ME2-CO signals via a low-noise TIA and 16-bit ADS1115 while 433 MHz LoRa RF is silent, eliminating RF supply droop corruption.</p>
+        </div>
+        <div class="card-light">
+          <span class="badge badge-teal">Tamper Protection</span>
+          <h3>Encrypted Heartbeat &amp; LOST-NODE</h3>
+          <p>Periodic CRC-16 health frames flag knocked-over, disconnected, or vandalized poles (&gt;180 s timeout) without triggering false evacuation panic.</p>
+        </div>
+        <div class="card-light">
+          <span class="badge badge-sky">Drop-In Multi-Gas</span>
+          <h3>3-Pin Modular Electrochemical Socket</h3>
+          <p>Identical PCB and enclosure support drop-in <strong>ME2-CO</strong>, <strong>ME2-H<sub>2</sub>S</strong>, and <strong>ME2-SO<sub>2</sub></strong> capsules for steel plants, smelters, and landfills.</p>
+        </div>
+      </div>
+
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="specs">Technical Specifications Matrix</button>
+        <button class="tab-btn" data-tab="evolution">v1 &rarr; v2 Engineering Evolution</button>
+        <button class="tab-btn" data-tab="bom">BOM &amp; Commercial Pricing</button>
+      </div>
+
+      <div class="tab-panel active" id="tab-specs">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Subsystem</th><th>IP65 Solar Field Sensing Node (4&times; per Cluster)</th><th>Central Evacuation Hub (1&times; Base Station)</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Microcontroller</strong></td><td>ESP32-WROOM-32E (8 MB Flash), Deep-Sleep Manager (&lt;15 &mu;A)</td><td>ESP32 Central Host Processor (Continuous RX, Voting &amp; Watchdog)</td></tr>
+              <tr><td><strong>Gas Sensor &amp; AFE</strong></td><td>Winsen ME2-CO (0–1,000 ppm; H<sub>2</sub>S/SO<sub>2</sub> modular) + Low-Noise TIA + ADS1115 16-bit ADC</td><td>SPI interface to SX1278 LoRa Receiver</td></tr>
+              <tr><td><strong>RF Telemetry</strong></td><td>Ra-02 SX1278 433 MHz LoRa + Elevated Pole Antenna (2–5 km)</td><td>SX1278 433 MHz LoRa Receiver + High-Gain External Antenna (CRC-16)</td></tr>
+              <tr><td><strong>Power &amp; Autonomy</strong></td><td>6 V / 3 W Polycrystalline Solar + TP4056/CN3791 + 18650/LiFePO4 (7+ Days)</td><td>230 V AC Mains + Auto-Charged 12 V 7 Ah SMF Backup (24–48+ Hr blackout)</td></tr>
+              <tr><td><strong>Protection &amp; UI</strong></td><td>IP65 Weatherproof Box + Hydrophobic PTFE Vent + 95 dB local piezo</td><td>120 dB Industrial Siren + Red Strobe + 20&times;4 LCD + Diagnostic LEDs + Aux Relay</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="tab-panel" id="tab-evolution">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Design Dimension</th><th>v1 Legacy Prototype (Sep–Oct 2026)</th><th>v2 Hardened Perimeter Build (Nov–Dec 2026+)</th><th>Engineering Reason for Upgrade</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Deployment Mode</strong></td><td>Clip-on miner helmet + fence node</td><td>4-Node IP65 Solar Perimeter + 1 Central Hub</td><td>Surface perimeters deploy immediately without multi-year DGMS Ex-ia delays.</td></tr>
+              <tr><td><strong>Gas Sensing Core</strong></td><td>Heated metal-oxide MQ-2 &amp; MQ-7</td><td>Zero-heater Winsen ME2-CO + TIA + ADS1115</td><td>Eliminates 150 mA heater drain; enables 7+ day solar autonomy.</td></tr>
+              <tr><td><strong>False-Alarm Control</strong></td><td>Single-node threshold buzzer</td><td>Two-Node Voting + 100 ppm Override + 120 dB Siren</td><td>Cuts chulha smoke &amp; exhaust false alarms by &gt;95%.</td></tr>
+              <tr><td><strong>Build Format</strong></td><td>Breadboard / perfboard bench test</td><td>Custom 2/4-Layer PCB (v2.1) + PTFE IP65 Box</td><td>Eliminates RF noise coupling &amp; monsoon corrosion.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="tab-panel" id="tab-bom">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Configuration / Unit</th><th class="num">Prototype BOM</th><th class="num">Batch BOM (100+)</th><th class="num">Target Price</th><th>Key Notes</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>v1 Legacy Node</strong></td><td class="num">₹1,310</td><td class="num">&mdash;</td><td class="num">₹2,999</td><td>MQ-2/MQ-7 breadboard reference</td></tr>
+              <tr><td><strong>v2 Hardened Field Node (1&times;)</strong></td><td class="num">₹3,415</td><td class="num">₹1,800</td><td class="num">Bundled</td><td>ESP32, ME2-CO, ADS1115, SX1278, 6V/3W solar, IP65 box</td></tr>
+              <tr><td><strong>v2 Central Hub (1&times;)</strong></td><td class="num">₹4,010</td><td class="num">₹2,200</td><td class="num">Bundled</td><td>ESP32, SX1278, 12V 7Ah SMF, 120 dB siren, 20&times;4 LCD</td></tr>
+              <tr><td><strong>2-Node Village Starter Kit</strong></td><td class="num">₹10,840</td><td class="num">₹5,800</td><td class="num">₹13,999</td><td>Entry CSR / Gram Panchayat pilot kit (2 Nodes + 1 Hub)</td></tr>
+              <tr class="highlight-row"><td>Flagship 4-Node + 1-Hub Cluster</td><td class="num">₹17,670 / ~₹16,360 COGS</td><td class="num">₹9,400 (Parts)</td><td class="num">₹28,500</td><td>85%+ cheaper than imported detectors; ₹0 SIM fees</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 4: WINDING PROGRESS & ROADMAP TRAIL -->
+  <section class="section roadmap-section" id="progress">
+    <div class="container">
+      <div class="section-header" style="text-align:center;margin:0 auto 14px;">
+        <span class="section-tag">04 / Validation Journey &amp; 2027–2028 Roadmap</span>
+        <h2>From Concept Genesis to Coalfield Deployment</h2>
+      </div>
+      <p class="roadmap-quote">"Follow the engineering trail—from Jul 2026 bench validation to 2028 Pan-India deployment."</p>
+
+      <div class="trl-status-bar">
+        <strong>Current Status (Dec 2026 &mdash; TRL 3):</strong> v1 dual-node LoRa bench prototype built &amp; wirelessly validated; v2 hardened architecture (ME2-CO + ADS1115 + Two-Node Voting) engineered and BOM locked; <strong>Tata Steel TechEx-2027</strong> dossier submitted. <strong>Active Sprint:</strong> Custom v2.1 PCB fabrication &amp; 100 ppm CO calibration ahead of Feb 25, 2027.
+      </div>
+
+      <div class="trail-container" id="trailContainer">
+        <!-- Winding SVG S-Curve Path + Scroll-Driven Progress + Moving Beacon -->
+        <svg class="trail-svg" id="trailSvg" preserveAspectRatio="none">
+          <path id="trailBgPath" fill="none" stroke="#c8b38c" stroke-width="5" stroke-dasharray="10 10" stroke-linecap="round"/>
+          <path id="trailProgressPath" fill="none" stroke="#d97706" stroke-width="5.5" stroke-linecap="round"/>
+          <g id="trailBeacon">
+            <circle cx="0" cy="0" r="14" fill="#f59e0b" fill-opacity="0.28"/>
+            <circle cx="0" cy="0" r="8" fill="#ea580c" stroke="#ffffff" stroke-width="2.5"/>
+          </g>
+        </svg>
+
+        <div class="trail-list" id="trailList">
+          <div class="trail-item left">
+            <div class="trail-pin done">&#9875;</div>
+            <div class="trail-card">
+              <div class="trail-meta"><span class="trail-time">JUL – AUG 2026</span><span class="trail-status status-done">Completed</span></div>
+              <h3>Concept Genesis &amp; IDEA TRIBE Phase 1</h3>
+              <span class="trail-sub">JUT-CIIE Ranchi Problem Framing</span>
+              <p>Identified the unmonitored coal-belt surface CO seepage gap during winter inversions and framed the perimeter siren concept.</p>
+            </div>
+          </div>
+
+          <div class="trail-item right">
+            <div class="trail-pin done">&#128225;</div>
+            <div class="trail-card">
+              <div class="trail-meta"><span class="trail-time">SEP 2026</span><span class="trail-status status-done">Completed</span></div>
+              <h3>IDEA TRIBE Phase 2 &amp; v1 Dual-Node RF Bench</h3>
+              <span class="trail-sub">JUT-CIIE IDEA TRIBE Phase 2 &amp; Bench Testing</span>
+              <p>Validated v1 concept at JUT-CIIE IDEA TRIBE Phase 2 and completed initial dual-node 433 MHz LoRa bench tests.</p>
+            </div>
+          </div>
+
+          <div class="trail-item left">
+            <div class="trail-pin done">&#127942;</div>
+            <div class="trail-card">
+              <div class="trail-meta"><span class="trail-time">OCT 2026</span><span class="trail-status status-done">Completed</span></div>
+              <h3>IDEA TRIBE Phase 3 Zonal Bootcamp</h3>
+              <span class="trail-sub">JUT-CIIE IDEA TRIBE Bootcamp (Oct 27)</span>
+              <p>Refined weatherproof enclosure, solar power budget, and RF architecture at the IDEA TRIBE Phase 3 Zonal Bootcamp.</p>
+            </div>
+          </div>
+
+          <div class="trail-item right">
+            <div class="trail-pin done">&#9889;</div>
+            <div class="trail-card">
+              <div class="trail-meta"><span class="trail-time">NOV 2026</span><span class="trail-status status-done">Completed</span></div>
+              <h3>v2 Winsen Pivot &amp; Incubation Tracks</h3>
+              <span class="trail-sub">Zero-Heater Upgrade + 2-Node Voting</span>
+              <p>Replaced 150 mA heated MQ cells with Winsen ME2-CO + 16-bit ADS1115 (&lt;15 &mu;A); initiated TEXMiN (IIT ISM) &amp; NIDHI-PRAYAS tracks.</p>
+            </div>
+          </div>
+
+          <div class="trail-item left">
+            <div class="trail-pin active">&#128640;</div>
+            <div class="trail-card" style="border-color:#ea580c;background:#fffaf0;">
+              <div class="trail-meta"><span class="trail-time">DEC 2026</span><span class="trail-status status-active">Active / Submitted</span></div>
+              <h3>Tata Steel TechEx-2027 &amp; Grants</h3>
+              <span class="trail-sub">Dossier &amp; Scrutiny Package Submitted</span>
+              <p>Submitted TechEx-2027 registration, expanded dossier, and poster (Dec 15–16); active NIDHI-PRAYAS / MRIIF grant window (Dec 20).</p>
+            </div>
+          </div>
+
+          <div class="trail-item right">
+            <div class="trail-pin next">&#128295;</div>
+            <div class="trail-card">
+              <div class="trail-meta"><span class="trail-time">JAN – FEB 25, 2027</span><span class="trail-status status-next">Phase 1 &bull; TRL 4</span></div>
+              <h3>Working Dynamic Model (v2.1 PCBs)</h3>
+              <span class="trail-sub">Span-Gas Calibration &amp; IP65 Build</span>
+              <p>Fabricate custom v2.1 PCBs, complete Zero + 100 ppm CO span calibration, assemble IP65 solar nodes, and verify &lt;15 &mu;A sleep.</p>
+            </div>
+          </div>
+
+          <div class="trail-item left">
+            <div class="trail-pin next">&#127919;</div>
+            <div class="trail-card">
+              <div class="trail-meta"><span class="trail-time">MAR 2 – 5, 2027</span><span class="trail-status status-next">Phase 2 &bull; TRL 4–5</span></div>
+              <h3>Tata Steel TechEx-2027 Live Showcase</h3>
+              <span class="trail-sub">Jury Demonstration</span>
+              <p>Live demo of single-node chulha rejection, 2-node 120 dB siren trigger, 100 ppm acute override, and LOST-NODE tamper fault.</p>
+            </div>
+          </div>
+
+          <div class="trail-item right">
+            <div class="trail-pin next">&#127758;</div>
+            <div class="trail-card">
+              <div class="trail-meta"><span class="trail-time">Q2 – Q3 2027</span><span class="trail-status status-next">Phase 3 &bull; TRL 6–7</span></div>
+              <h3>Jharia / West Bokaro Field Pilot</h3>
+              <span class="trail-sub">WPC ETA, IP65 &amp; NABL/CIMFR Certs</span>
+              <p>Deploy 1-cluster perimeter pilot at a coal stockyard or leasehold village; secure WPC ETA, IP65 &amp; calibration certs; incorporate DPIIT startup.</p>
+            </div>
+          </div>
+
+          <div class="trail-item left">
+            <div class="trail-pin next">&#128200;</div>
+            <div class="trail-card">
+              <div class="trail-meta"><span class="trail-time">Q4 2027 – 2028</span><span class="trail-status status-next">Phase 4 &bull; TRL 8–9</span></div>
+              <h3>GeM Scale &amp; Multi-Gas Expansion</h3>
+              <span class="trail-sub">DMFT / CSR Fleet + H<sub>2</sub>S / SO<sub>2</sub></span>
+              <p>Onboard GeM Startup Runway, scale DMFT/CSR sales, launch H<sub>2</sub>S &amp; SO<sub>2</sub> coke-oven modules, and start Ex-ia underground R&amp;D.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 5: ANALYTICS, BUSINESS MODEL & RISKS (CLEAN WHITE) -->
+  <section class="section section-white" id="impact">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">05 / Market Analytics, Unit Economics &amp; Risk Mitigations</span>
+        <h2>11,500 Pan-India Clusters &amp; 3-Year Growth Trajectory</h2>
+        <p>
+          Affordable hardware CapEx (₹28,500/cluster; 42.6% gross margin) paired with sticky Annual Maintenance &amp; Calibration Contracts (₹4,500/cluster/yr; 77.8% net margin) delivers <strong>7.1&times; LTV:CAC</strong> and break-even at just <strong>8 clusters</strong>.
+        </p>
+      </div>
+
+      <div class="grid-2" style="margin-bottom:24px;">
+        <!-- SAM VERTICAL BAR CHART -->
+        <div class="chart-card" style="margin-bottom:0;">
+          <div class="chart-header">
+            <h3>Pan-India SAM Breakdown (11,500 Clusters)</h3>
+            <span class="chart-sub">₹37.95 Cr Yr-1 SAM</span>
+          </div>
+          <div class="hbar-list">
+            <div class="hbar-row" style="grid-template-columns:150px 1fr 75px;">
+              <span class="hbar-label">Coalfields (8 States)</span>
+              <div class="hbar-track"><div class="hbar-fill" data-width="100%" style="--w:100%;background:#ea580c;"></div></div>
+              <span class="hbar-val">5,200</span>
+            </div>
+            <div class="hbar-row" style="grid-template-columns:150px 1fr 75px;">
+              <span class="hbar-label">Smelters &amp; Non-Coal</span>
+              <div class="hbar-track"><div class="hbar-fill" data-width="65%" style="--w:65%;background:#f59e0b;"></div></div>
+              <span class="hbar-val">3,400</span>
+            </div>
+            <div class="hbar-row" style="grid-template-columns:150px 1fr 75px;">
+              <span class="hbar-label">Urban Landfills</span>
+              <div class="hbar-track"><div class="hbar-fill" data-width="35%" style="--w:35%;background:#0d9488;"></div></div>
+              <span class="hbar-val">1,800</span>
+            </div>
+            <div class="hbar-row" style="grid-template-columns:150px 1fr 75px;">
+              <span class="hbar-label">Himalayan Tunnels</span>
+              <div class="hbar-track"><div class="hbar-fill" data-width="21%" style="--w:21%;background:#0284c7;"></div></div>
+              <span class="hbar-val">1,100</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3-YEAR FINANCIAL SVG CHART -->
+        <div class="chart-card" style="margin-bottom:0;">
+          <div class="chart-header">
+            <h3>3-Year Jharkhand Revenue &amp; Net Profit</h3>
+            <span class="chart-sub">255 Clusters &bull; ₹88.20L Rev / ₹29.83L Profit</span>
+          </div>
+          <svg viewBox="0 0 480 185" style="width:100%;height:auto;display:block;" aria-label="3-Year Revenue and Net Profit Chart">
+            <line x1="48" y1="145" x2="455" y2="145" stroke="#cbd5e1" stroke-width="1.5"/>
+            <line x1="48" y1="100" x2="455" y2="100" stroke="#f1f5f9" stroke-width="1"/>
+            <line x1="48" y1="55" x2="455" y2="55" stroke="#f1f5f9" stroke-width="1"/>
+            <line x1="48" y1="15" x2="455" y2="15" stroke="#f1f5f9" stroke-width="1"/>
+            <text x="40" y="148" text-anchor="end" font-family="monospace" font-size="10" fill="#64748b">₹0</text>
+            <text x="40" y="103" text-anchor="end" font-family="monospace" font-size="10" fill="#64748b">₹20L</text>
+            <text x="40" y="58" text-anchor="end" font-family="monospace" font-size="10" fill="#64748b">₹45L</text>
+            <text x="40" y="19" text-anchor="end" font-family="monospace" font-size="10" fill="#64748b">₹65L</text>
+
+            <!-- Year 1 -->
+            <rect x="85" y="135" width="32" height="10" rx="3" fill="#f59e0b"/>
+            <rect x="122" y="142" width="32" height="3" rx="2" fill="#059669"/>
+            <text x="119" y="128" text-anchor="middle" font-family="monospace" font-size="10" font-weight="700" fill="#b45309">₹4.95L</text>
+            <text x="119" y="164" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="700" fill="#1e293b">Yr 1 (15)</text>
+
+            <!-- Year 2 -->
+            <rect x="215" y="104" width="32" height="41" rx="3" fill="#f59e0b"/>
+            <rect x="252" y="132" width="32" height="13" rx="3" fill="#059669"/>
+            <text x="249" y="96" text-anchor="middle" font-family="monospace" font-size="10" font-weight="700" fill="#b45309">₹20.48L</text>
+            <text x="249" y="164" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="700" fill="#1e293b">Yr 2 (75)</text>
+
+            <!-- Year 3 -->
+            <rect x="345" y="20" width="32" height="125" rx="3" fill="#f59e0b"/>
+            <rect x="382" y="100" width="32" height="45" rx="3" fill="#059669"/>
+            <text x="379" y="13" text-anchor="middle" font-family="monospace" font-size="10" font-weight="700" fill="#b45309">₹62.78L</text>
+            <text x="398" y="94" text-anchor="middle" font-family="monospace" font-size="9.5" font-weight="700" fill="#047857">₹22.3L</text>
+            <text x="379" y="164" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="700" fill="#1e293b">Yr 3 (255)</text>
+
+            <!-- Legend -->
+            <rect x="135" y="172" width="10" height="10" rx="2" fill="#f59e0b"/>
+            <text x="150" y="181" font-family="sans-serif" font-size="10.5" fill="#475569">Gross Revenue</text>
+            <rect x="255" y="172" width="10" height="10" rx="2" fill="#059669"/>
+            <text x="270" y="181" font-family="sans-serif" font-size="10.5" fill="#475569">Net Profit (EBITDA)</text>
+          </svg>
+        </div>
+      </div>
+
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="cogs">Batch Hardware COGS (₹16,360)</button>
+        <button class="tab-btn" data-tab="pnl">3-Year P&amp;L Statement</button>
+        <button class="tab-btn" data-tab="risks">Technical Risks &amp; Mitigations</button>
+      </div>
+
+      <div class="tab-panel active" id="tab-cogs">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Cost Category (100+ Kits)</th><th>Exact Sub-Items (4 Field Nodes + 1 Hub)</th><th class="num">Cost (₹)</th><th class="num">% COGS</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>1. Direct Electronic Materials</strong></td><td>4&times; Winsen ME2-CO (₹3,800), 4&times; ADS1115 + passives (₹560), 5&times; ESP32 + LDOs (₹1,100), 5&times; Ra-02 LoRa (₹2,200), 12 V siren/LCD/strobes (₹1,200)</td><td class="num">8,860</td><td class="num">54.2%</td></tr>
+              <tr><td><strong>2. Power &amp; Energy Storage</strong></td><td>4&times; 6 V 3 W solar + TP4056 + 18650 cells (₹2,100); Hub 12 V 4.5 Ah SMF + SMPS &amp; switchover (₹1,000)</td><td class="num">3,100</td><td class="num">18.9%</td></tr>
+              <tr><td><strong>3. Enclosures &amp; Mechanicals</strong></td><td>4&times; IP65 ABS enclosures + PG glands + PTFE vents + SS straps (₹1,600); 1&times; wall IP65 cabinet (₹550)</td><td class="num">2,150</td><td class="num">13.1%</td></tr>
+              <tr><td><strong>4. PCB Fab, Assembly &amp; Coating</strong></td><td>5&times; 2-layer FR-4 PCBs (₹250), SMT + THT assembly (₹650), silicone/acrylic conformal coating (₹150)</td><td class="num">1,050</td><td class="num">6.4%</td></tr>
+              <tr><td><strong>5. Gas Calibration &amp; QA</strong></td><td>In-house Zero &amp; 100 ppm CO span calibration (₹350); 24-hr burn-in, voting &amp; siren QA (₹350)</td><td class="num">700</td><td class="num">4.3%</td></tr>
+              <tr><td><strong>6. Packaging &amp; Logistics</strong></td><td>Master carton, EPE foam, bilingual manual &amp; district freight/insurance</td><td class="num">500</td><td class="num">3.1%</td></tr>
+              <tr class="highlight-row"><td colspan="2">TOTAL BATCH HARDWARE COGS (VS. ₹28,500 B2G PRICE &rarr; ₹12,140 GROSS PROFIT / 42.6%)</td><td class="num">₹16,360</td><td class="num">100.0%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="tab-panel" id="tab-pnl">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Profit &amp; Loss Line Item</th><th class="num">Year 1 (2027)</th><th class="num">Year 2 (2028)</th><th class="num">Year 3 (2029)</th><th class="num">3-Year Total</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>New / Active AMC Clusters</strong></td><td class="num">15 / 15</td><td class="num">60 / 75</td><td class="num">180 / 255</td><td class="num">255 Clusters</td></tr>
+              <tr><td>Hardware Sales (@ ₹28,500)</td><td class="num">₹4,27,500</td><td class="num">₹17,10,000</td><td class="num">₹51,30,000</td><td class="num">₹72,67,500</td></tr>
+              <tr><td>Recurring AMC (@ ₹4,500)</td><td class="num">₹67,500</td><td class="num">₹3,37,500</td><td class="num">₹11,47,500</td><td class="num">₹15,52,500</td></tr>
+              <tr class="subtotal-row"><td>Total Gross Revenue</td><td class="num">₹4,95,000</td><td class="num">₹20,47,500</td><td class="num">₹62,77,500</td><td class="num">₹88,20,000</td></tr>
+              <tr><td>Direct COGS + AMC Service Cost</td><td class="num">₹2,60,400</td><td class="num">₹10,56,600</td><td class="num">₹31,99,800</td><td class="num">₹45,16,800</td></tr>
+              <tr><td>Operating Expenses (R&amp;D, Travel, Admin)</td><td class="num">₹1,20,000</td><td class="num">₹3,50,000</td><td class="num">₹8,50,000</td><td class="num">₹13,20,000</td></tr>
+              <tr class="highlight-row"><td>NET PROFIT / EBITDA (Margin %)</td><td class="num">₹1,14,600 (23.2%)</td><td class="num">₹6,40,900 (31.3%)</td><td class="num">₹22,27,700 (35.5%)</td><td class="num">₹29,83,200 (33.8%)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="tab-panel" id="tab-risks">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Risk / Field Challenge</th><th>Failure Impact</th><th>KHANAN-RAKSHAK Engineering Mitigation</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Nanoamp Noise &amp; RF Coupling</strong></td><td>70 nA/ppm ME2-CO buried in RF spikes</td><td>Low-noise TIA + active LPF + guard-ring PCB + Pre-TX Burst Sampling</td></tr>
+              <tr><td><strong>Sensor Drift &amp; Cross-Sensitivity</strong></td><td>Drift over 2–3 yrs from H<sub>2</sub>S/SO<sub>2</sub>/humidity</td><td>Temp/humidity compensation + annual Zero &amp; 100 ppm CO AMC calibration</td></tr>
+              <tr><td><strong>Coal-Dust Solar Fouling</strong></td><td>Dust cuts solar harvest 40–70%</td><td>&gt;45&deg; self-shedding steep-tilt mount + 7+ days dark battery reserve</td></tr>
+              <tr><td><strong>45 &deg;C Summer Thermal Stress</strong></td><td>Li-ion swelling inside dark boxes</td><td>UV-stabilized light IP65 enclosure + LiFePO4 battery migration</td></tr>
+              <tr><td><strong>Perimeter Theft &amp; Vandalism</strong></td><td>Tampering on unmanned boundaries</td><td>&gt;3.5 m pole height + anti-tamper fasteners + LOST-NODE heartbeat fault</td></tr>
+              <tr><td><strong>Obstructed RF Terrain</strong></td><td>Coal heaps/foliage attenuate signals</td><td>433 MHz LoRa SF10–SF12 + elevated external antennas + CRC-16 retries</td></tr>
+              <tr><td><strong>PSU Compliance Hurdles</strong></td><td>Buyers require lab test reports</td><td>Phased WPC ETA (RF), IP65 ingress, and NABL/CIMFR calibration certs</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-top:24px;">
+        <div class="card-light">
+          <span class="badge badge-amber">Indian Patents Act, 1970</span>
+          <h3>Dual IP: Indian Utility Patent (₹4,100 Educational)</h3>
+          <p>Protects Two-Node Spatial-Temporal Coincidence Voting, Pre-Transmission Differential Burst Sampling, and Fail-Safe Heartbeat &amp; Tamper Diagnostics across 5 functional claims.</p>
+        </div>
+        <div class="card-light">
+          <span class="badge badge-sky">Designs Act, 2000</span>
+          <h3>Industrial Design Registration (₹1,000)</h3>
+          <p>Fast-track 3–6 month protection covering the exterior geometry, louvered anti-dust gas vent hood, integrated solar roof, and stainless pole-mount bracket.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 6: TEAM & MENTORSHIP (WARM STONE) -->
+  <section class="section section-light" id="team">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">06 / Team 'The Phase Shifters' &amp; Mentorship</span>
+        <h2>Built at R.V.S. College of Engineering &amp; Technology, Jamshedpur</h2>
+        <p>
+          Designed and engineered in-house by the Department of Electrical &amp; Electronics Engineering (EEE) at RVSCET, combining hands-on coalfield exposure, embedded hardware engineering, and campus technical leadership.
+        </p>
+      </div>
+
+      <div class="team-grid">
+        <div class="team-card" style="border-top:4px solid var(--orange);">
+          <span class="team-role">Project Leader &amp; Primary Innovator</span>
+          <h3>Saksham Kumar</h3>
+          <div class="team-meta">B.Tech EEE (3rd Year) &bull; Roll: EEE/335/24 &bull; sakshamwrite@gmail.com</div>
+          <p>Ex-Electrical Vocational Intern at Central Coalfields Limited (CCL), Rajrappa (June 2026); Social Media Head at Helix (Tech &amp; AI Club) &amp; XPECTRA (Media Club), RVSCET; 90-hr NIELIT Ranchi Verilog/RTL SoC Bootcamp.</p>
+        </div>
+
+        <div class="team-card" style="border-top:4px solid var(--teal);">
+          <span class="team-role">Faculty Mentor</span>
+          <h3>Prof. Monalisa Bhadra</h3>
+          <div class="team-meta">Faculty, Dept. of EEE &bull; RVSCET, Jamshedpur</div>
+          <p>Academic and technical mentor guiding Team The Phase Shifters on electrochemical instrumentation rigor, validation methodology, and competition/incubation submissions.</p>
+        </div>
+
+        <div class="team-card">
+          <span class="team-role">Core Team Member</span>
+          <h3>Sumit Kumar</h3>
+          <div class="team-meta">B.Tech EEE &bull; Roll: EEE/339/24 &bull; RVSCET, Jamshedpur</div>
+          <p>EEE undergraduate contributing to KHANAN-RAKSHAK hardware design, power subsystem prototyping, and bench validation testing.</p>
+        </div>
+
+        <div class="team-card">
+          <span class="team-role">Core Team Member</span>
+          <h3>Roshan Kumar</h3>
+          <div class="team-meta">B.Tech EEE &bull; Roll: EEE/334/24 &bull; RVSCET, Jamshedpur</div>
+          <p>EEE undergraduate contributing to KHANAN-RAKSHAK embedded firmware development, PCB integration, and 433 MHz LoRa field testing.</p>
+        </div>
+
+        <div class="team-card">
+          <span class="team-role">Core Team Member</span>
+          <h3>Sahil Hansda</h3>
+          <div class="team-meta">B.Tech EEE &bull; Roll: EEE/344/25 &bull; RVSCET, Jamshedpur</div>
+          <p>EEE undergraduate contributing to KHANAN-RAKSHAK IP65 enclosure assembly, mechanical pole-mounting hardware, and field documentation.</p>
+        </div>
+
+        <div class="team-card" style="background:#fffaf0;border-color:#fbbf24;display:flex;flex-direction:column;justify-content:center;">
+          <span class="team-role">Pilot &amp; TechEx-2027 Inquiries</span>
+          <h3>Schedule a Technical Demo</h3>
+          <p style="margin-bottom:14px;">Evaluate KHANAN-RAKSHAK at <strong>Tata Steel TechEx-2027</strong> (March 2–5, 2027) or deploy a CSR / colliery perimeter pilot.</p>
+          <a href="mailto:sakshamwrite@gmail.com" class="btn-primary" style="justify-content:center;">Email sakshamwrite@gmail.com</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 7: FAQ (WHITE) -->
+  <section class="section section-white" id="faq">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">07 / Technical &amp; Regulatory FAQ</span>
+        <h2>Frequently Asked Questions</h2>
+      </div>
+
+      <div class="faq-list">
+        <div class="faq-item open">
+          <button class="faq-question"><span>Q1. Why focus on open-air surface CO perimeters instead of underground coal mines?</span><span class="faq-icon">&minus;</span></button>
+          <div class="faq-answer">Underground gassy coal seams legally require DGMS/CIMFR-certified Intrinsically Safe (Ex-ia) methane detectors wired to power/blasting interlocks. Open-air colliery boundaries, coal stockyards, and adjacent leasehold communities suffer fatal nighttime CO seepage with zero continuous monitoring—allowing v2 to deploy lawfully and immediately.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question"><span>Q2. How does the system prevent false alarms from village chulhas or diesel trucks?</span><span class="faq-icon">+</span></button>
+          <div class="faq-answer">Two-Node Spatial-Temporal Voting suppresses isolated single-node smoke (&lt;100 ppm), cutting false alarms by &gt;95%. The 120 dB siren triggers only when &ge;2 neighboring poles confirm CO &ge;35 ppm simultaneously—or if any node crosses &ge;100 ppm acute override.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question"><span>Q3. Why use 433 MHz LoRa instead of 4G/GSM SIM cards or Wi-Fi?</span><span class="faq-icon">+</span></button>
+          <div class="faq-answer">Remote coalfield boundaries suffer cellular dead zones, tower blackouts, and recurring SIM recharge failures. License-free 433 MHz LoRa reaches 2–5 km peer-to-peer through dust and foliage with ₹0 monthly connectivity fees.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question"><span>Q4. What happens during prolonged monsoon clouds or foggy winter weeks?</span><span class="faq-icon">+</span></button>
+          <div class="faq-answer">With a zero-heater Winsen ME2-CO sensor and &lt;15 &mu;A ESP32 deep sleep, each solar field node sustains 7+ days of uninterrupted zero-sun autonomy. The Central Hub runs on 230 V AC mains with a 12 V 7 Ah SMF battery backup.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question"><span>Q5. What if a pole is vandalized, knocked over, or loses power?</span><span class="faq-icon">+</span></button>
+          <div class="faq-answer">Each node transmits periodic encrypted CRC-16 heartbeats. If a node misses its heartbeat window (&gt;180 s), the Hub raises a distinct <code>LOST-NODE</code> maintenance fault on its LCD and diagnostic LEDs without triggering a false evacuation siren.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question"><span>Q6. How do you ensure accurate ppm measurements on a low-cost system?</span><span class="faq-icon">+</span></button>
+          <div class="faq-answer">We pair a genuine Winsen ME2-CO electrochemical cell with a low-noise TIA, 16-bit differential ADS1115 ADC, Pre-Transmission Burst Sampling (no RF noise coupling), and two-point Zero + 100 ppm CO span-gas calibration.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question"><span>Q7. Can KHANAN-RAKSHAK monitor gases other than Carbon Monoxide?</span><span class="faq-icon">+</span></button>
+          <div class="faq-answer">Yes. The standardized 3-pin Winsen front-end accepts drop-in H<sub>2</sub>S or SO<sub>2</sub> cells for coke ovens, sinter plants, smelters, and urban landfills.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question"><span>Q8. How can a mining company, CSR foundation, or incubator partner with Team The Phase Shifters?</span><span class="faq-icon">+</span></button>
+          <div class="faq-answer">Organizations can deploy a 1-cluster perimeter pilot (₹28,500 flagship 4-node cluster or ₹13,999 2-node starter kit), collaborate on NABL/CIMFR validation, or schedule a live dynamic demo at Tata Steel TechEx-2027 (March 2–5, 2027) by emailing <a href="mailto:sakshamwrite@gmail.com" style="color:var(--orange);font-weight:700;text-decoration:underline;">sakshamwrite@gmail.com</a>.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <strong style="color:#f8fafc;">KHANAN-RAKSHAK v2.1</strong> &mdash; Autonomous Solar-Powered Off-Grid CO Perimeter Early-Warning Network.
+      </div>
+      <div>
+        Team The Phase Shifters &bull; RVSCET Jamshedpur (EEE) &bull; <a href="mailto:sakshamwrite@gmail.com" style="color:#fbbf24;">sakshamwrite@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
